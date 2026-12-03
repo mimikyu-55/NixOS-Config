@@ -11,6 +11,7 @@
     ./bootloader
     ./nvidia
     ./audio
+    ./vpn
   ];
 
   # "grub" or "lanzaboote" (see ./bootloader)
