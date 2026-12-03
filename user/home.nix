@@ -17,7 +17,6 @@
   home.stateVersion = "26.05"; # Don't change
 
   home.packages = with pkgs; [
-    (callPackage ./packages/brave-origin.nix { })
     discord-ptb
     claude-code
     quickshell

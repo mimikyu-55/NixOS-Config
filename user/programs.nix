@@ -16,6 +16,8 @@
     };
   };
 
+  programs.firefox.enable = true;
+
   programs.waybar = {
     enable = true;
     # systemd.enable = true;
