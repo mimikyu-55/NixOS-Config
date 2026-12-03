@@ -4,12 +4,12 @@ let
   # The repo is public, so every config value (key, server, addresses) lives in
   # ~/.config/protonvpn/env (outside the repo, one KEY=value per line) and is
   # substituted in at activation. See the variable names used in `profile` below.
-  profile = name: var: {
+  profile = name: var: autoconnect: {
     connection = {
       id = name;
       type = "wireguard";
       interface-name = "pvpn-${name}";
-      autoconnect = "false"; # toggle with `nmcli connection up/down <name>`
+      autoconnect = lib.boolToString autoconnect; # toggle with `nmcli connection up/down <name>`
     };
     wireguard.private-key = "\$${var}_PRIVATE_KEY";
     "wireguard-peer.\$${var}_PEER_PUBLIC_KEY" = {
@@ -102,8 +102,8 @@ in
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [ "/home/ollie/.config/protonvpn/env" ];
     profiles = {
-      gaming = profile "gaming" "GAMING";
-      vpn2 = profile "vpn2" "VPN2";
+      gaming = profile "gaming" "GAMING" true; # connects at boot
+      vpn2 = profile "vpn2" "VPN2" false;
     };
   };
 }
