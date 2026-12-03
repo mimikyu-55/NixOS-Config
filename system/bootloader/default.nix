@@ -2,13 +2,13 @@
 {
   imports = [
     ./grub.nix
-    ./lanzaboote.nix
+    ./limine.nix
   ];
 
   options.bootloader.type = lib.mkOption {
     type = lib.types.enum [
       "grub"
-      "lanzaboote"
+      "limine"
     ];
     default = "grub";
     description = "Which bootloader configuration to use.";

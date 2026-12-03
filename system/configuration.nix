@@ -14,8 +14,8 @@
     ./vpn
   ];
 
-  # "grub" or "lanzaboote" (see ./bootloader)
-  bootloader.type = "lanzaboote";
+  # "grub" or "limine" (see ./bootloader)
+  bootloader.type = "limine";
 
   # Networking
   networking.hostName = "nixos"; # Define your hostname.

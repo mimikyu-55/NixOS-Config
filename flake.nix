@@ -15,10 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     spicetify-nix = {
         url = "github:Gerg-L/spicetify-nix";
@@ -32,7 +28,6 @@
       nixpkgs,
       home-manager,
       claude-code,
-      lanzaboote,
       spicetify-nix,
       ...
     }:
@@ -49,9 +44,7 @@
       nixosConfigurations = {
         nixos = lib.nixosSystem {
           inherit system;
-          modules = [ ./system/configuration.nix
-                      lanzaboote.nixosModules.lanzaboote
-                    ];
+          modules = [ ./system/configuration.nix ];
         };
       };
       homeConfigurations = {
