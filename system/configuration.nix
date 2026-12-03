@@ -90,12 +90,11 @@
     pcmanfm
     pulseaudio
     wireguard-tools
-    proton-vpn
     unzip
     fastfetch
   ];
 
-  networking.firewall.checkReversePath = false;  # for proton vpn
+  networking.firewall.checkReversePath = false;  # needed for WireGuard full-tunnel VPN
 
   boot.kernelModules = [ "hid-playstation" ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
