@@ -27,6 +27,12 @@
 
   zramSwap.enable = true;
 
+  # cats.
+  services.logind.settings.Login = {
+    HandlePowerKey = "ignore";
+    HandlePowerKeyLongPress = "ignore";
+  };
+
   programs.zsh.enable = true;
 
   users.users.ollie = {
