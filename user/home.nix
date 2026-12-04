@@ -20,6 +20,7 @@
     discord-ptb
     claude-code
     quickshell
+    prismlauncher
   ];
 
   # Let Home Manager install and manage itself.

@@ -72,6 +72,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "jellyfin"
     ];
     packages = with pkgs; [
       tree
@@ -114,6 +115,12 @@
     dates = "weekly";
     options = "--delete-older-than 14d";
   };
+
+  boot.supportedFilesystems = [ "ntfs" ];
+  zramSwap.enable = true;
+  programs.steam.enable = true;
+  services.jellyfin.enable = true;
+  systemd.tmpfiles.rules = [ "d /mnt/media 2775 ollie jellyfin -" ];
 
   system.stateVersion = "26.05"; # Did you read the comment?
 
