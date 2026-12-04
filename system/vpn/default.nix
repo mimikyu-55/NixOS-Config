@@ -78,6 +78,11 @@ let
   };
 in
 {
+  # Needed for a full-tunnel WireGuard VPN
+  networking.firewall.checkReversePath = false;
+
+  environment.systemPackages = [ pkgs.wireguard-tools ];
+
   # Kill switch for vpn2: while the profile is up, drop everything that does not leave
   # through the tunnel (or go to the WireGuard endpoint, the LAN or DHCP). `nmcli connection
   # down vpn2` removes it again; if the tunnel dies the table stays and traffic is blocked.

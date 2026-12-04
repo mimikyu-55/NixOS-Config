@@ -1,15 +1,14 @@
-{ config, pkgs, ... }:
-
+{ pkgs, ... }:
 {
   imports = [
+    ./apps/spicetify.nix
     ./hyprland
     ./quickshell
-    ./waybar
-    ./shell/zsh.nix
     ./shell/bash.nix
+    ./shell/zsh.nix
     ./terminal/kitty.nix
+    ./waybar
     ./programs.nix
-    ./apps/spicetify.nix
   ];
 
   home.username = "ollie";
@@ -18,10 +17,10 @@
   home.stateVersion = "26.05"; # Don't change
 
   home.packages = with pkgs; [
-    discord-ptb
     claude-code
-    quickshell
+    discord-ptb
     prismlauncher
+    tree
   ];
 
   # Let Home Manager install and manage itself.

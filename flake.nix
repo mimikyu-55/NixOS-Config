@@ -1,5 +1,4 @@
 {
-
   description = "NixOS System Flake";
 
   inputs = {
@@ -17,23 +16,19 @@
     };
 
     spicetify-nix = {
-        url = "github:Gerg-L/spicetify-nix";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs =
-    {
-      self,
+    inputs@{
       nixpkgs,
-      nixpkgs-unstable,
       home-manager,
       claude-code,
-      spicetify-nix,
       ...
     }:
     let
-      lib = nixpkgs.lib;
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
@@ -42,25 +37,18 @@
       };
     in
     {
-      nixosConfigurations = {
-        nixos = lib.nixosSystem {
-          inherit system;
-          modules = [
-            ./system/configuration.nix
-            { services.jellyfin.package = nixpkgs-unstable.legacyPackages.${system}.jellyfin; }
-          ];
-        };
+      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs; };
+        modules = [ ./system/configuration.nix ];
       };
-      homeConfigurations = {
-        ollie = home-manager.lib.homeManagerConfiguration {
-          inherit pkgs;
-          extraSpecialArgs = { inherit spicetify-nix; };
-          modules = [
-            ./user/home.nix
-            spicetify-nix.homeManagerModules.spicetify
-          ];
-        };
-      };
-    };
 
+      homeConfigurations.ollie = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = { inherit inputs; };
+        modules = [ ./user/home.nix ];
+      };
+
+      formatter.${system} = pkgs.nixfmt-tree;
+    };
 }

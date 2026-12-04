@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   p5r-grub = pkgs.fetchFromGitHub {
     owner = "SiriusAhu";

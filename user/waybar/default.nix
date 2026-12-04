@@ -1,7 +1,10 @@
 { pkgs, ... }:
 {
-  programs.waybar.settings = builtins.fromJSON (builtins.readFile ./config.json);
-  programs.waybar.style = builtins.readFile ./style.css;
+  programs.waybar = {
+    enable = true;
+    settings = builtins.fromJSON (builtins.readFile ./config.json);
+    style = builtins.readFile ./style.css;
+  };
 
   # The bar has its own Bluetooth module, so stop blueman-applet adding a second tray icon
   xdg.configFile."autostart/blueman.desktop".text = ''

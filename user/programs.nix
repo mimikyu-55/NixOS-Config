@@ -1,8 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
 {
-  programs.vscodium = {
-    enable = true;
-  };
+  programs.vscodium.enable = true;
 
   programs.git = {
     enable = true;
@@ -17,9 +15,4 @@
   };
 
   programs.firefox.enable = true;
-
-  programs.waybar = {
-    enable = true;
-    # systemd.enable = true;
-  };
 }
