@@ -4,6 +4,7 @@
     ./apps/spicetify.nix
     ./hyprland
     ./quickshell
+    ./shell/aliases.nix
     ./shell/bash.nix
     ./shell/zsh.nix
     ./terminal/kitty.nix
