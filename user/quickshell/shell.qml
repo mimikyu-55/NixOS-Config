@@ -184,5 +184,97 @@ PanelWindow {
                 bold: true
             }
         }
+
+        Text {
+            id: powerButton
+            Layout.leftMargin: 8
+            text: "\uf011"
+            color: powerMenu.visible || powerMouse.containsMouse ? root.col_red : root.col_fg
+            font {
+                family: root.fontFamily
+                pixelSize: root.fontSize
+            }
+
+            MouseArea {
+                id: powerMouse
+                anchors.fill: parent
+                anchors.margins: -4
+                hoverEnabled: true
+                onClicked: powerMenu.visible = !powerMenu.visible
+            }
+        }
+    }
+
+    // power menu, dropped down from the icon in the top right
+    PopupWindow {
+        id: powerMenu
+        visible: false
+        anchor.item: powerButton
+        anchor.edges: Edges.Bottom | Edges.Right
+        anchor.gravity: Edges.Bottom | Edges.Left
+        anchor.margins.top: 8
+        implicitWidth: powerColumn.implicitWidth + 12
+        implicitHeight: powerColumn.implicitHeight + 12
+        color: "transparent"
+
+        Rectangle {
+            anchors.fill: parent
+            color: root.col_bg
+            border.color: root.col_muted
+            border.width: 1
+            radius: 6
+
+            Column {
+                id: powerColumn
+                anchors.centerIn: parent
+                spacing: 2
+
+                Repeater {
+                    model: [
+                        { icon: "\uf186", label: "Sleep", cmd: ["systemctl", "suspend"] },
+                        { icon: "\uf2dc", label: "Hibernate", cmd: ["systemctl", "hibernate"] },
+                        { icon: "\uf021", label: "Restart", cmd: ["systemctl", "reboot"] },
+                        { icon: "\uf011", label: "Power off", cmd: ["systemctl", "poweroff"] }
+                    ]
+
+                    Rectangle {
+                        required property var modelData
+                        width: 150
+                        height: 28
+                        radius: 4
+                        color: optionMouse.containsMouse ? root.col_muted : "transparent"
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.leftMargin: 10
+                            text: parent.modelData.icon + "  " + parent.modelData.label
+                            color: root.col_fg
+                            font {
+                                family: root.fontFamily
+                                pixelSize: root.fontSize
+                            }
+                        }
+
+                        MouseArea {
+                            id: optionMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: {
+                                powerMenu.visible = false;
+                                Quickshell.execDetached(parent.modelData.cmd);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // close the power menu when clicking anywhere else
+    HyprlandFocusGrab {
+        windows: [powerMenu]
+        active: powerMenu.visible
+        onCleared: powerMenu.visible = false
     }
 }
