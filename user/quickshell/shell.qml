@@ -67,6 +67,10 @@ PanelWindow {
         onTriggered: cpu_proc.running = true
     }
 
+    // Show on the right monitor (see user/hyprland/config/monitors.lua);
+    // fall back to the first screen if it isn't connected
+    screen: Quickshell.screens.find(s => s.name === "DP-3") ?? Quickshell.screens[0]
+
     anchors.top: true
     anchors.left: true
     anchors.right: true
