@@ -40,6 +40,11 @@
 
   security.polkit.enable = true;
 
+  # Secret Service keyring so apps (Unity Hub, Discord, VSCodium) can keep
+  # logins across reboots. Also adds pam_gnome_keyring to the "login" PAM
+  # service, which LightDM includes, so it unlocks with the login password.
+  services.gnome.gnome-keyring.enable = true;
+
   # Launched from the Hyprland config (user/hyprland)
   environment.systemPackages = with pkgs; [
     rofi
