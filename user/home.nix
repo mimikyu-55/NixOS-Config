@@ -18,10 +18,13 @@
 
   home.packages = with pkgs; [
     claude-code
+    csharp-ls
     discord-ptb
+    dotnet-sdk
     playerctl
     prismlauncher
     tree
+    unityhub
   ];
 
   # Let Home Manager install and manage itself.
