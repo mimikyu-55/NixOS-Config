@@ -18,6 +18,7 @@
   home.packages = with pkgs; [
     claude-code
     discord-ptb
+    playerctl
     prismlauncher
     tree
   ];
