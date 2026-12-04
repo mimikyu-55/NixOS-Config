@@ -59,6 +59,28 @@ hl.window_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
+-- Spotify has no working start-minimized flag. Park its first window on a
+-- special workspace so it never shows, then close it to the tray so the next
+-- open from the tray creates a fresh window on the current workspace.
+local spotifyStartHidden = hl.window_rule({
+    name  = "spotify-start-hidden",
+    match = { class = "^[Ss]potify$" },
+
+    workspace = "special:spotify silent",
+})
+
+local spotifyHandled = false
+
+hl.on("window.open", function(w)
+    if not spotifyHandled and w.class and w.class:lower() == "spotify" then
+        spotifyHandled = true
+        spotifyStartHidden:set_enabled(false)
+        hl.timer(function()
+            hl.dispatch(hl.dsp.window.close({ window = w }))
+        end, { timeout = 1000, type = "oneshot" })
+    end
+end)
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
