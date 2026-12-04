@@ -7,6 +7,10 @@ local monitors = require("config.monitors")
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 
+-- Default workspaces: 1 on the right monitor, 2 on the left
+hl.workspace_rule({ workspace = "1", monitor = monitors.right, default = true })
+hl.workspace_rule({ workspace = "2", monitor = monitors.left,  default = true })
+
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
