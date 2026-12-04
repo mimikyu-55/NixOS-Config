@@ -3,6 +3,7 @@
 {
   imports = [
     ./hyprland
+    ./quickshell
     ./waybar
     ./shell/zsh.nix
     ./shell/bash.nix
