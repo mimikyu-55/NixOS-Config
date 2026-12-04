@@ -11,7 +11,7 @@
 
   security.polkit.enable = true;
 
-  # Launched from the Hyprland and waybar config (user/hyprland, user/waybar)
+  # Launched from the Hyprland config (user/hyprland)
   environment.systemPackages = with pkgs; [
     rofi
     hyprpaper

@@ -7,7 +7,6 @@
     ./shell/bash.nix
     ./shell/zsh.nix
     ./terminal/kitty.nix
-    ./waybar
     ./programs.nix
   ];
 
