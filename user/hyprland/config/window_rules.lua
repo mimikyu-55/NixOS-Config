@@ -81,6 +81,32 @@ hl.on("window.open", function(w)
     end
 end)
 
+-- Discord shows an updater splash even with --start-minimized, which gets
+-- tiled and flashes black at login. Park its first window (the splash) on a
+-- special workspace, then stop so the real window opens normally from the tray.
+-- Only armed at login (not on config reloads), and disarmed after 30s in case
+-- no splash appears.
+local discordStartHidden = hl.window_rule({
+    name  = "discord-start-hidden",
+    match = { class = "^discord-ptb$" },
+
+    workspace = "special:discord silent",
+})
+discordStartHidden:set_enabled(false)
+
+hl.on("hyprland.start", function()
+    discordStartHidden:set_enabled(true)
+    hl.timer(function()
+        discordStartHidden:set_enabled(false)
+    end, { timeout = 30000, type = "oneshot" })
+end)
+
+hl.on("window.open", function(w)
+    if w.class == "discord-ptb" then
+        discordStartHidden:set_enabled(false)
+    end
+end)
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",
