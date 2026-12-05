@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
+    ./apps/apploggd.nix
     ./apps/spicetify.nix
     ./hyprland
     ./quickshell
