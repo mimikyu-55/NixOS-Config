@@ -35,5 +35,9 @@ let
   };
 in
 {
-  home.packages = [ apploggd ];
+  # Apploggd logs in to Backloggd through a Chromium-based browser
+  home.packages = [
+    apploggd
+    pkgs.chromium
+  ];
 }
