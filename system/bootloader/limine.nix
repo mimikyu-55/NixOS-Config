@@ -14,11 +14,11 @@
       secureBoot.enable = true;
 
       # Limine does not detect other systems like GRUB's os-prober did.
-      # Windows has its own ESP on the second disk (nvme1n1p1).
+      # Windows has its own ESP on the 1TB disk, labelled SYSTEM.
       extraEntries = ''
         /Windows
             protocol: efi_chainload
-            path: guid(1e54f012-ef4b-43a8-bae7-3a2d666b4968):/EFI/Microsoft/Boot/bootmgfw.efi
+            path: fslabel(SYSTEM):/EFI/Microsoft/Boot/bootmgfw.efi
       '';
     };
 
