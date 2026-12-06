@@ -17,6 +17,9 @@
   # "grub" or "limine" (see ./bootloader)
   bootloader.type = "limine";
 
+  # Second boot entry with openSUSE's signed kernel for Easy Anti-Cheat (see ./gaming/fortnite)
+  fortnite.enable = true;
+
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
