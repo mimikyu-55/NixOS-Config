@@ -21,15 +21,46 @@ PanelWindow {
     property color col_yellow: "#e0af68"
     property color col_blue: "#7aa2f7"
 
-    // tray icon order, left to right (by item id); unlisted items go last
-    property var trayOrder: ["chrome_status_icon_1","spotify-client"]
-    property var trayItems: SystemTray.items.values.slice().sort((a, b) => {
+    // tray icon order, left to right (by item id); unlisted items go last.
+    // Drag icons to rearrange; the order is saved under ~/.local/state/quickshell
+    property var trayHidden: ["blueman"]
+    property var trayItems: SystemTray.items.values.filter(i => !trayHidden.includes(i.id)).sort((a, b) => {
+        const order = trayConfig.order;
         const rank = i => {
-            const n = trayOrder.indexOf(i.id);
-            return n === -1 ? trayOrder.length : n;
+            const n = order.indexOf(i.id);
+            return n === -1 ? order.length : n;
         };
         return rank(a) - rank(b);
     })
+    property int trayDropSlot: -1
+    readonly property int trayStep: 26
+
+    function traySlotAt(x) {
+        return Math.max(0, Math.min(trayItems.length, Math.floor((x - 9) / trayStep) + 1));
+    }
+
+    function moveTrayItem(from, slot) {
+        const to = slot > from ? slot - 1 : slot;
+        if (to === from)
+            return;
+        const ids = trayItems.map(i => i.id);
+        ids.splice(to, 0, ids.splice(from, 1)[0]);
+        trayConfig.order = ids.concat(trayConfig.order.filter(id => !ids.includes(id)));
+    }
+
+    FileView {
+        path: Quickshell.statePath("tray-order.json")
+        onAdapterUpdated: writeAdapter()
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound)
+                writeAdapter();
+        }
+
+        JsonAdapter {
+            id: trayConfig
+            property var order: ["chrome_status_icon_1", "spotify-client"]
+        }
+    }
 
     // font
     property string fontFamily: "JetBrainsMono Nerd Font"
@@ -125,7 +156,7 @@ PanelWindow {
 
         Rectangle {
             Layout.rightMargin: 8
-            visible: SystemTray.items.values.length > 0
+            visible: root.trayItems.length > 0
             implicitWidth: trayRow.implicitWidth + 16
             implicitHeight: trayRow.implicitHeight + 4
             color: "transparent"
@@ -144,12 +175,42 @@ PanelWindow {
                     MouseArea {
                         id: trayItem
                         required property SystemTrayItem modelData
+                        required property int index
+                        property real pressX: 0
+                        property bool dragging: false
+                        property bool wasDragged: false
 
                         implicitWidth: 18
                         implicitHeight: 18
                         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                        opacity: dragging ? 0.4 : 1
+                        cursorShape: dragging ? Qt.ClosedHandCursor : Qt.ArrowCursor
+
+                        onPressed: event => {
+                            pressX = event.x;
+                            wasDragged = false;
+                        }
+
+                        onPositionChanged: event => {
+                            if (!(event.buttons & Qt.LeftButton))
+                                return;
+                            if (!dragging && Math.abs(event.x - pressX) > 6)
+                                dragging = true;
+                            if (dragging)
+                                root.trayDropSlot = root.traySlotAt(mapToItem(trayRow, event.x, 0).x);
+                        }
+
+                        onReleased: {
+                            if (dragging && root.trayDropSlot >= 0)
+                                root.moveTrayItem(index, root.trayDropSlot);
+                            root.trayDropSlot = -1;
+                            wasDragged = dragging;
+                            dragging = false;
+                        }
 
                         onClicked: event => {
+                            if (wasDragged)
+                                return;
                             if (event.button === Qt.MiddleButton)
                                 modelData.secondaryActivate();
                             else if (event.button === Qt.RightButton || modelData.onlyMenu) {
@@ -172,6 +233,16 @@ PanelWindow {
                         }
                     }
                 }
+            }
+
+            Rectangle {
+                visible: root.trayDropSlot >= 0
+                x: trayRow.x + root.trayDropSlot * root.trayStep - 5
+                anchors.verticalCenter: parent.verticalCenter
+                width: 2
+                height: 18
+                radius: 1
+                color: root.col_cyan
             }
         }
 
