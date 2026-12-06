@@ -200,11 +200,12 @@ PanelWindow {
                         }
 
                         onReleased: {
-                            if (dragging && root.trayDropSlot >= 0)
-                                root.moveTrayItem(index, root.trayDropSlot);
+                            const slot = root.trayDropSlot;
                             root.trayDropSlot = -1;
                             wasDragged = dragging;
                             dragging = false;
+                            if (wasDragged && slot >= 0)
+                                root.moveTrayItem(index, slot);
                         }
 
                         onClicked: event => {
