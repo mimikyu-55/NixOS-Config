@@ -40,6 +40,18 @@
     ];
   };
 
+  # Games and media partition, in the space the old Windows install used.
+  # nofail: still boot if it is missing.
+  fileSystems."/mnt/games" = {
+    device = "/dev/disk/by-uuid/312a6931-c1b0-4a06-bf9d-5ec597b116bb";
+    fsType = "ext4";
+    options = [
+      "nofail"
+      "noatime"
+    ];
+  };
+  systemd.tmpfiles.rules = [ "d /mnt/games 0755 ollie users -" ];
+
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
