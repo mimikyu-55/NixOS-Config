@@ -3,10 +3,7 @@
   services.displayManager.ly = {
     enable = true;
     x11Support = false;
-    settings = {
-      animation = "matrix";
-      bigclock = "en";
-    };
+    settings.clock = "%a %d %b  %H:%M";
   };
 
   # Same modes as user/hyprland/config/monitors.lua, so logging in doesn't make the monitors resync
