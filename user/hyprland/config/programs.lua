@@ -6,5 +6,5 @@
 return {
     terminal    = "kitty",
     fileManager = "pcmanfm",
-    menu        = "rofi -show drun",
+    menu        = "qs ipc call launcher toggle",
 }

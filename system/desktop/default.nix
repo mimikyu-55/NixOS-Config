@@ -27,7 +27,6 @@
 
   # Launched from the Hyprland config (user/hyprland)
   environment.systemPackages = with pkgs; [
-    rofi
     hyprpaper
     pcmanfm
   ];
