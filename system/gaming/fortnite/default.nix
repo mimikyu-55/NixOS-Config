@@ -109,6 +109,9 @@ in
           "d /usr/local/bin 0755 root root -"
           "d /usr/lib/systemd/system/sockets.target.d 0755 root root -"
         ];
+
+        # In both, so you can reboot into Fortnite again from the Fortnite system
+        environment.systemPackages = [ fortnite-boot ];
       }
 
       (lib.mkIf (!cfg.isEacSystem) {
@@ -129,7 +132,21 @@ in
           "fortnite/initrd" = "${eac.system.build.initialRamdisk}/${eac.system.boot.loader.initrdFile}";
         };
 
-        environment.systemPackages = [ fortnite-boot ];
+        # Switching to this system while booted into the Fortnite one would load
+        # our NVIDIA userspace on top of openSUSE's older kernel module, and
+        # nothing using the GPU starts. `boot` is fine: it only updates /boot.
+        system.preSwitchChecks.notBootedIntoFortnite = ''
+          case "$2" in
+            switch | test)
+              case "$(readlink /run/booted-system)" in
+                *-fortnite-eac-*)
+                  echo "Booted into the Fortnite system: use 'nixos-rebuild boot' instead of '$2', then reboot." >&2
+                  exit 1
+                  ;;
+              esac
+              ;;
+          esac
+        '';
       })
 
       (lib.mkIf cfg.isEacSystem {
@@ -154,6 +171,8 @@ in
           "lockdown=integrity"
           "module.sig_enforce=1"
           "iommu.passthrough=0"
+          # EAC checks for this literally, even on AMD (where it is ignored)
+          "intel_iommu=on"
           "sysctl.kernel.kexec_load_disabled=1"
         ];
         boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
