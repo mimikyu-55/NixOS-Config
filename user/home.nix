@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./apps/spicetify.nix
@@ -21,7 +21,8 @@
     csharp-ls
     discord-ptb
     dotnet-sdk
-    heroic
+    # 2.22.4+ is needed for Fortnite (EAC Linux v2); 26.05 has 2.22.1
+    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.heroic
     playerctl
     prismlauncher
     tree
