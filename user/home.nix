@@ -1,14 +1,15 @@
-{ inputs, pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 {
   imports = [
-    ./apps/spicetify.nix
+    ./firefox
+    ./git
     ./hyprland
+    ./kitty
+    ./obs
     ./quickshell
-    ./shell/aliases.nix
-    ./shell/bash.nix
-    ./shell/zsh.nix
-    ./terminal/kitty.nix
-    ./programs.nix
+    ./shell
+    ./spicetify
+    ./vscodium
   ];
 
   home.username = "ollie";
@@ -22,7 +23,7 @@
     discord-ptb
     dotnet-sdk
     # 2.22.4+ is needed for Fortnite (EAC Linux v2); 26.05 has 2.22.1
-    inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.heroic
+    pkgs-unstable.heroic
     playerctl
     prismlauncher
     tree

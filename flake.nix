@@ -47,7 +47,10 @@
 
       homeConfigurations.ollie = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        extraSpecialArgs = { inherit inputs; };
+        extraSpecialArgs = {
+          inherit inputs;
+          pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
+        };
         modules = [ ./user/home.nix ];
       };
 

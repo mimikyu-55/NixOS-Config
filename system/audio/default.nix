@@ -1,5 +1,4 @@
 { pkgs, ... }:
-
 {
   security.rtkit.enable = true;
 
@@ -11,12 +10,11 @@
     jack.enable = true;
   };
 
-  # WirePlumber ACP override (safe + stable)
+  # Disable ACP so the GameDAC exposes its raw Game and Chat PCMs (see below)
   services.pipewire.wireplumber.extraConfig."10-steelseries-disable-acp" = {
     "monitor.alsa.rules" = [
       {
         matches = [
-          # This match is stable across PipeWire versions
           { "api.alsa.card.name" = "SteelSeries GameDAC"; }
         ];
         actions.update-props = {

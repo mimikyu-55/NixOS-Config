@@ -8,4 +8,13 @@ in
     hms = "home-manager switch --flake ${flake}#ollie";
     rebuild = "nrs && hms";
   };
+
+  programs.bash.enable = true;
+
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = false;
+  };
 }
