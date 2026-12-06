@@ -21,6 +21,7 @@
     csharp-ls
     discord-ptb
     dotnet-sdk
+    heroic
     playerctl
     prismlauncher
     tree
