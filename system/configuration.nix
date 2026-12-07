@@ -11,7 +11,6 @@
     ./locale
     ./nix
     ./nvidia
-    ./vpn
   ];
 
   # Second boot entry with openSUSE's signed kernel for Easy Anti-Cheat (see ./gaming/fortnite)
