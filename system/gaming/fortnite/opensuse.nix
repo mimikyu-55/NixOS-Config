@@ -95,6 +95,8 @@ let
     install = ''
       mkdir -p $out/lib/modules/${modDirVersion}
       cp -a usr/lib/modules/${modDirVersion}/updates $out/lib/modules/${modDirVersion}/
+      # nixpkgs' module aggregator appends a .ko.cer for each out-of-tree module
+      find $out/lib/modules/${modDirVersion}/updates -name '*.ko*' -exec sh -c 'touch "''${1%.ko*}.ko.cer"' _ {} \;
     '';
   };
 

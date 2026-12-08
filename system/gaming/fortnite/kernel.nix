@@ -1,6 +1,7 @@
 # openSUSE's prebuilt kernel-default, in the shape NixOS expects from
 # boot.kernelPackages.kernel. vmlinuz and every module keep openSUSE's
-# signatures; the only additions are depmod index files next to them.
+# signatures; the only additions are depmod index files and an empty
+# modules.cer (nixpkgs' module aggregator expects one) next to them.
 # Same approach as github:nonetrix/nix-cachyos-kernel-eac.
 {
   lib,
@@ -19,6 +20,7 @@ let
       cp -a usr/lib/modules/${modDirVersion} $out/lib/modules/
       # rpm runs depmod at install time; NixOS' initrd builder needs the index
       depmod -b "$out" ${modDirVersion}
+      touch $out/lib/modules/${modDirVersion}/modules.cer
       ln -s lib/modules/${modDirVersion}/vmlinuz $out/bzImage
     '';
   };
