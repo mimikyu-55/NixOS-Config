@@ -23,6 +23,7 @@
     discord-ptb
     dotnet-sdk_10
     heroic
+    hyprshot
     playerctl
     prismlauncher
     tree
