@@ -16,6 +16,7 @@ let
 in
 {
   imports = [
+    ./bluetooth
     ./firefox
     ./ghostty
     ./git
