@@ -17,9 +17,9 @@ in
 {
   imports = [
     ./firefox
+    ./ghostty
     ./git
     ./hyprland
-    ./kitty
     ./obs
     ./quickshell
     ./shell
