@@ -44,6 +44,16 @@ let
     }
   '';
 
+  # Paths are relative to /boot
+  bootFiles = {
+    "limine/fortnite/shim.efi" = "${suse.shim}/shim.efi";
+    "limine/fortnite/MokManager.efi" = "${suse.shim}/MokManager.efi";
+    "limine/fortnite/grub.efi" = "${suse.grub}/grub.efi";
+    "limine/fortnite/grub.cfg" = grubCfg;
+    "limine/fortnite/vmlinuz" = "${eac.system.build.kernel}/${eac.system.boot.loader.kernelFile}";
+    "limine/fortnite/initrd" = "${eac.system.build.initialRamdisk}/${eac.system.boot.loader.initrdFile}";
+  };
+
   entryLabel = "Fortnite (openSUSE EAC)";
   loaderPath = "\\limine\\fortnite\\shim.efi";
 
@@ -122,15 +132,9 @@ in
           }
         ];
 
-        # Copied byte-for-byte; Limine only signs its own binary
-        boot.loader.limine.additionalFiles = {
-          "fortnite/shim.efi" = "${suse.shim}/shim.efi";
-          "fortnite/MokManager.efi" = "${suse.shim}/MokManager.efi";
-          "fortnite/grub.efi" = "${suse.grub}/grub.efi";
-          "fortnite/grub.cfg" = grubCfg;
-          "fortnite/vmlinuz" = "${eac.system.build.kernel}/${eac.system.boot.loader.kernelFile}";
-          "fortnite/initrd" = "${eac.system.build.initialRamdisk}/${eac.system.boot.loader.initrdFile}";
-        };
+        # Copied byte-for-byte: re-signing with our sbctl keys would break the openSUSE chain
+        boot.loader.limine.additionalFiles = bootFiles;
+        boot.loader.limine.secureBoot.signAdditionalFiles.skip = builtins.attrNames bootFiles;
 
         # Switching to this system while booted into the Fortnite one would load
         # our NVIDIA userspace on top of openSUSE's older kernel module, and
