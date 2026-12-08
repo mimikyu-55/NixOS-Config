@@ -9,6 +9,9 @@
     pulse.enable = true;
   };
 
+  # On by default; Chromium-based apps start it at launch even though nothing uses text-to-speech
+  services.speechd.enable = false;
+
   # Disable ACP so the GameDAC exposes its raw Game and Chat PCMs (see below)
   services.pipewire.wireplumber.extraConfig."10-steelseries-disable-acp" = {
     "monitor.alsa.rules" = [
