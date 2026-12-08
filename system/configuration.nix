@@ -46,6 +46,8 @@
     shell = pkgs.zsh;
   };
 
+  documentation.nixos.enable = false;
+
   environment.systemPackages = with pkgs; [
     btop
     fastfetch

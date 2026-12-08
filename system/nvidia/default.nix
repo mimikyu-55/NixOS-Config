@@ -15,7 +15,7 @@
 
     open = true;
 
-    nvidiaSettings = true;
+    nvidiaSettings = false;
 
     package = config.boot.kernelPackages.nvidiaPackages.production;
   };
