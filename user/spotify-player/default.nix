@@ -117,4 +117,11 @@ in
       "Player"
     ];
   };
+
+  # The icon came with the official client; copy just this one from Papirus
+  xdg.dataFile."icons/hicolor/scalable/apps/spotify.svg".source =
+    pkgs.runCommand "spotify-icon.svg" { }
+      ''
+        cp ${pkgs.papirus-icon-theme}/share/icons/Papirus/64x64/apps/spotify-client.svg $out
+      '';
 }
