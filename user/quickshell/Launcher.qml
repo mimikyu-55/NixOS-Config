@@ -34,8 +34,15 @@ PanelWindow {
         }
     }
 
+    // execute() ignores Terminal=true, so terminal apps would start with no window
     function launch(entry) {
-        entry.execute();
+        if (entry.runInTerminal)
+            Quickshell.execDetached({
+                command: ["ghostty", "-e", ...entry.command],
+                workingDirectory: entry.workingDirectory
+            });
+        else
+            entry.execute();
         visible = false;
     }
 
