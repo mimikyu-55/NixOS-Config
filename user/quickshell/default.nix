@@ -11,5 +11,6 @@
     "quickshell/shell.qml".source = ./shell.qml;
     "quickshell/Bar.qml".source = ./Bar.qml;
     "quickshell/Launcher.qml".source = ./Launcher.qml;
+    "quickshell/Notifications.qml".source = ./Notifications.qml;
   };
 }
