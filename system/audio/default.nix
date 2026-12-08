@@ -72,7 +72,7 @@
   # restore-target is off so a manual move isn't saved under a shared key like
   # media.role:music and then applied to every new stream.
   # Each entry in `matches` is OR'd; keys within an entry are AND'd. Binaries are
-  # regexes because Nix wraps them (e.g. .spotify-wrapped, .DiscordPTB-wrapped).
+  # regexes because Nix wraps them (e.g. .soloist-wrapped, .DiscordPTB-wrapped).
   services.pipewire.wireplumber.extraConfig."30-app-routing" = {
     "stream.rules" = [
       {
@@ -82,7 +82,7 @@
             "media.class" = "Stream/Output/Audio";
           }
           {
-            "application.process.binary" = "~\\.?spotify(-wrapped)?";
+            "application.process.binary" = "~\\.?soloist(-wrapped)?";
             "media.class" = "Stream/Output/Audio";
           }
           {

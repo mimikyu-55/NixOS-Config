@@ -23,7 +23,7 @@ in
     ./obs
     ./quickshell
     ./shell
-    ./spicetify
+    ./spotify-player
     ./vscodium
   ];
 

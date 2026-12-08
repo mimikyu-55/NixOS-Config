@@ -57,7 +57,7 @@ PanelWindow {
 
         JsonAdapter {
             id: trayConfig
-            property var order: ["chrome_status_icon_1", "spotify-client"]
+            property var order: ["chrome_status_icon_1"]
         }
     }
 
