@@ -22,8 +22,7 @@
     csharp-ls
     discord-ptb
     dotnet-sdk_10
-    # 2.22.4+ is needed for Fortnite (EAC Linux v2); 26.05 has 2.22.1
-    pkgs-unstable.heroic
+    heroic
     playerctl
     prismlauncher
     tree
