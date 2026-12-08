@@ -7,7 +7,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # Disable ACP so the GameDAC exposes its raw Game and Chat PCMs (see below)
