@@ -13,6 +13,7 @@
     ./nix
     ./nvidia
     ./qbittorrent
+    ./rgb
   ];
 
   # Second boot entry with openSUSE's signed kernel for Easy Anti-Cheat (see ./gaming/fortnite)
