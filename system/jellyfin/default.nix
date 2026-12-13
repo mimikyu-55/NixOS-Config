@@ -1,8 +1,5 @@
 { ... }:
 {
-  virtualisation.docker.enable = true;
-  users.users.ollie.extraGroups = [ "docker" ];
-
   systemd.tmpfiles.rules = [
     "d /var/lib/jellyfin-container 0750 ollie users -"
     "d /var/lib/jellyfin-container/config 0750 ollie users -"
@@ -10,7 +7,6 @@
   ];
 
   virtualisation.oci-containers = {
-    backend = "docker";
     containers.jellyfin = {
       image = "jellyfin/jellyfin:12.4.20261026-211555";
       user = "1000:100";

@@ -6,6 +6,7 @@
     ./bluetooth
     ./bootloader
     ./desktop
+    ./docker
     ./gaming
     ./jellyfin
     ./locale
