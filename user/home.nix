@@ -25,6 +25,7 @@
     csharp-ls
     dotnet-sdk_10
     heroic
+    phoronix-test-suite
     playerctl
     prismlauncher
     tree
