@@ -7,7 +7,7 @@
 #
 #   firmware -> openSUSE shim (Microsoft-signed, trusted by our db as-is)
 #            -> openSUSE grub.efi (measures into the TPM)
-#            -> openSUSE kernel + signed nvidia-open -> this NixOS system
+#            -> openSUSE kernel (in-tree amdgpu) -> this NixOS system
 #
 # No Secure Boot keys need enrolling. The files live in /boot/limine/fortnite
 # and get their own firmware boot entry; `fortnite-boot` reboots into it once.
@@ -136,9 +136,9 @@ in
         boot.loader.limine.additionalFiles = bootFiles;
         boot.loader.limine.secureBoot.signAdditionalFiles.skip = builtins.attrNames bootFiles;
 
-        # Switching to this system while booted into the Fortnite one would load
-        # our NVIDIA userspace on top of openSUSE's older kernel module, and
-        # nothing using the GPU starts. `boot` is fine: it only updates /boot.
+        # Switching to this system while booted into the Fortnite one would run
+        # it on openSUSE's kernel, whose modules and settings it wasn't built
+        # for. `boot` is fine: it only updates /boot.
         system.preSwitchChecks.notBootedIntoFortnite = ''
           case "$2" in
             switch | test)
@@ -158,10 +158,8 @@ in
 
         boot.kernelPackages = lib.mkForce suse.linuxPackages;
         boot.kernelPatches = lib.mkForce [ ];
-        # Only signed modules load, and nvidia comes from openSUSE's signed package
-        boot.extraModulePackages = lib.mkForce [ suse.nvidiaModules ];
-        hardware.nvidia.package = lib.mkForce suse.nvidia;
-        hardware.nvidia.nvidiaSettings = lib.mkForce false;
+        # Only signed modules load, so no out-of-tree ones; amdgpu ships in the kernel
+        boot.extraModulePackages = lib.mkForce [ ];
 
         # EAC Linux v2 requirements (BPF LSM, lockdown, signed modules, IOMMU, no kexec)
         security.lsm = lib.mkForce [

@@ -8,10 +8,8 @@
 # on Epic's list, so nothing here may be rebuilt, patched or re-signed.
 #
 # Everything comes from one dated openSUSE history snapshot, because the live
-# Tumbleweed repo deletes superseded RPMs. To update: pick a newer snapshot
-# where kernel-default and nvidia-open-driver-G06-signed-kmp-default match,
-# bump the versions and hashes below, and set nvidiaVersion to the kmp's
-# driver version.
+# Tumbleweed repo deletes superseded RPMs. To update: pick a newer snapshot,
+# then bump the versions and hashes below.
 {
   lib,
   pkgs,
@@ -27,7 +25,6 @@ let
   kernelVersion = "7.3.7";
   kernelRelease = "1";
   modDirVersion = "${kernelVersion}-${kernelRelease}-default";
-  nvidiaVersion = "580.196.11";
 
   unpackRpm =
     {
@@ -86,45 +83,12 @@ let
     url = "${snapshot}/x86_64/kernel-default-${kernelVersion}-${kernelRelease}.1.x86_64.rpm";
     hash = "sha256-rzTrJPPTmngeekJbvsuPhP4r0C8mvjOgWnUcUka3lNA=";
   };
-
-  # lib/modules/<ver>/updates/nvidia*.ko.zst, signed by openSUSE. Turing and newer only.
-  nvidiaModules = unpackRpm {
-    name = "opensuse-nvidia-open-kmp-${nvidiaVersion}-k${modDirVersion}";
-    url = "${snapshot}/x86_64/nvidia-open-driver-G06-signed-kmp-default-${nvidiaVersion}_k${kernelVersion}_${kernelRelease}-1.1.x86_64.rpm";
-    hash = "sha256-zyYYDi40oWhf5ICtWqxvYB0RMoIDsCSils1oOC0HBnU=";
-    install = ''
-      mkdir -p $out/lib/modules/${modDirVersion}
-      cp -a usr/lib/modules/${modDirVersion}/updates $out/lib/modules/${modDirVersion}/
-      # nixpkgs' module aggregator appends a .ko.cer for each out-of-tree module
-      find $out/lib/modules/${modDirVersion}/updates -name '*.ko*' -exec sh -c 'touch "''${1%.ko*}.ko.cer"' _ {} \;
-    '';
-  };
-
-  # NVIDIA userspace at exactly the version the signed modules were built for.
-  # nixpkgs builds kernel modules in passthru.open, so swap in the signed ones.
-  # NVIDIA never tagged nvidia-settings/persistenced for this version, so leave them out.
-  nvidia =
-    (pkgs.linuxPackages.nvidiaPackages.mkDriver {
-      version = nvidiaVersion;
-      sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
-      # Never fetched (.open is replaced), but non-null so the GSP firmware is extracted
-      openSha256 = lib.fakeHash;
-      useSettings = false;
-      usePersistenced = false;
-    }).overrideAttrs
-      (old: {
-        passthru = old.passthru // {
-          open = nvidiaModules;
-        };
-      });
 in
 {
   inherit
     shim
     grub
     kernel
-    nvidia
-    nvidiaModules
     ;
 
   linuxPackages = lib.makeExtensible (_: {
@@ -132,7 +96,5 @@ in
     inherit (pkgs) stdenv;
     kernelAtLeast = lib.versionAtLeast kernel.version;
     kernelOlder = lib.versionOlder kernel.version;
-    # Only so option defaults that read nvidiaPackages still evaluate
-    inherit (pkgs.linuxPackages) nvidiaPackages;
   });
 }
