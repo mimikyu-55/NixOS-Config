@@ -10,7 +10,7 @@ hl.monitor({
     scale    = 1,
 })
 hl.monitor({
-    output = "DP-3",
+    output = "DP-2",
     mode = "1920x1080@180",
     position = "1920x0",
     scale = 1,
@@ -19,5 +19,5 @@ hl.monitor({
 -- Shared with other modules (window rules)
 return {
     left  = "DP-1",
-    right = "DP-3",
+    right = "DP-2",
 }
