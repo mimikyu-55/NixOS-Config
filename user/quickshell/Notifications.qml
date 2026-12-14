@@ -41,7 +41,7 @@ PanelWindow {
         onNotification: n => n.tracked = true
     }
 
-    screen: Quickshell.screens.find(s => s.name === "DP-3") ?? Quickshell.screens[0]
+    screen: Quickshell.screens.find(s => s.name === "DP-2") ?? Quickshell.screens[0]
     visible: server.trackedNotifications.values.length > 0
     anchors.top: true
     anchors.right: true
