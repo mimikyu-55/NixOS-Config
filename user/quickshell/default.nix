@@ -29,7 +29,6 @@
       [
         "blueman-adapters"
         "btop"
-        "pcmanfm-desktop-pref"
         "uuctl"
       ]
   );

@@ -13,6 +13,7 @@
     ./shell
     ./spotify-player
     ./vscodium
+    ./yazi
   ];
 
   home.username = "ollie";

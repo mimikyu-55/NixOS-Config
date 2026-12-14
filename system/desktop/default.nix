@@ -26,6 +26,5 @@
   # Launched from the Hyprland config (user/hyprland)
   environment.systemPackages = with pkgs; [
     hyprpaper
-    pcmanfm
   ];
 }
