@@ -1,7 +1,5 @@
 { inputs, pkgs, ... }:
 {
-  imports = [ ./fortnite ];
-
   # Millennium: Steam client themes and plugins (see the millennium flake input)
   nixpkgs.overlays = [ inputs.millennium.overlays.default ];
 
