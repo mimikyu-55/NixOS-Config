@@ -17,7 +17,11 @@
         "/mnt/media:/media:ro"
       ];
       environment.TZ = "Europe/London";
-      extraOptions = [ "--network=host" ];
+      extraOptions = [ 
+        "--network=host"
+        "--device=/dev/dri:/dev/dri"
+        "--group-add=303"
+        ];
     };
   };
 
