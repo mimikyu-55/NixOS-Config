@@ -11,4 +11,14 @@
       text = builtins.readFile ./screenshot.sh;
     })
   ];
+
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.simp1e-cursors;
+    name = "Simp1e-Dark";
+    size = 18;
+    gtk.enable = true;
+    x11.enable = true;
+    hyprcursor.enable = true;
+  };
 }
