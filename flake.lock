@@ -42,6 +42,27 @@
         "type": "github"
       }
     },
+    "mddog": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "nixpkgs-26_05-darwin": "nixpkgs-26_05-darwin"
+      },
+      "locked": {
+        "lastModified": 1797386346,
+        "narHash": "sha256-b6IGO7D5sIrBJkEOK5aey/lwZz/b41MFveU+3rVtovk=",
+        "owner": "qu8n",
+        "repo": "mddog",
+        "rev": "04415f60703e66b800ecac8a53aaf566a703fc6b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "qu8n",
+        "repo": "mddog",
+        "type": "github"
+      }
+    },
     "millennium": {
       "inputs": {
         "millennium-src": "millennium-src",
@@ -92,6 +113,22 @@
       "original": {
         "type": "tarball",
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs-26_05-darwin": {
+      "locked": {
+        "lastModified": 1795147381,
+        "narHash": "sha256-8Zhru7g6o6N01kCIHIPXwt8gSp982cPzph/rXPVfzXc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ca9c2429e2d01d6e75541ba92ef4e62faad696e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-26.05-darwin",
+        "repo": "nixpkgs",
+        "type": "github"
       }
     },
     "nixpkgs-bun": {
@@ -146,6 +183,7 @@
       "inputs": {
         "claude-code": "claude-code",
         "home-manager": "home-manager",
+        "mddog": "mddog",
         "millennium": "millennium",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable"

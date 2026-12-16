@@ -1,4 +1,7 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs, pkgs-unstable, inputs, ... }:
+let
+  mddog = inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
   imports = [
     ./apploggd
@@ -31,6 +34,7 @@
     prismlauncher
     tree
     unityhub
+    mddog
   ];
 
   # Let Home Manager install and manage itself.
