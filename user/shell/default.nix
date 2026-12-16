@@ -4,7 +4,7 @@ let
 in
 {
   home.shellAliases = {
-    nrs = "sudo nixos-rebuild switch --flake ${flake}#nixos";
+    nrs = "sudo nixos-rebuild switch --flake ${flake}";
     hms = "home-manager switch --flake ${flake}#ollie";
     rebuild = "nrs && hms";
   };

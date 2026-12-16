@@ -16,7 +16,7 @@
     ./rgb
   ];
 
-  networking.hostName = "nixos";
+  networking.hostName = "nyx";
   networking.networkmanager.enable = true;
 
   # Pinned rather than _latest so kernel bumps are deliberate. LTS (linuxPackages)
