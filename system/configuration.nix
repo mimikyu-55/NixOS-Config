@@ -12,7 +12,6 @@
     ./jellyfin
     ./locale
     ./nix
-    ./qbittorrent
     ./rgb
   ];
 
