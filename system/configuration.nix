@@ -10,6 +10,7 @@
     ./docker
     ./gaming
     ./jellyfin
+    ./jellyfin/seerr
     ./locale
     ./nix
     ./rgb
