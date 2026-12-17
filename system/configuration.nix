@@ -11,6 +11,8 @@
     ./gaming
     ./jellyfin
     ./jellyfin/seerr
+    ./jellyfin/radarr
+    ./jellyfin/sonarr
     ./locale
     ./nix
     ./rgb
