@@ -30,11 +30,12 @@ in
     csharp-ls
     dotnet-sdk_10
     heroic
+    mddog
     playerctl
     prismlauncher
+    proton-vpn
     tree
     unityhub
-    mddog
   ];
 
   # Let Home Manager install and manage itself.
