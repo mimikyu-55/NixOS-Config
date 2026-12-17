@@ -10,7 +10,6 @@
       image = "lscr.io/linuxserver/prowlarr:3.1.0";
       volumes = [
         "/var/lib/prowlarr-container/config:/config"
-        "/mnt/media:/media"
       ];
       environment = {
         TZ = "Europe/London";
