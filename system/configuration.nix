@@ -15,6 +15,7 @@
     ./jellyfin/sonarr
     ./jellyfin/prowlarr
     ./jellyfin/flaresolverr
+    ./library
     ./locale
     ./nix
     ./rgb
