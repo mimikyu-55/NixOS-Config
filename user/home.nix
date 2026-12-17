@@ -34,6 +34,7 @@ in
     playerctl
     prismlauncher
     proton-vpn
+    qbittorrent
     tree
     unityhub
   ];
