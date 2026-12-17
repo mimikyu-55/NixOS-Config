@@ -13,6 +13,7 @@
     ./jellyfin/seerr
     ./jellyfin/radarr
     ./jellyfin/sonarr
+    ./jellyfin/prowlarr
     ./locale
     ./nix
     ./rgb
