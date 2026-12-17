@@ -14,6 +14,7 @@
     ./jellyfin/radarr
     ./jellyfin/sonarr
     ./jellyfin/prowlarr
+    ./jellyfin/flaresolverr
     ./locale
     ./nix
     ./rgb
