@@ -22,7 +22,7 @@ PanelWindow {
 
     // tray icon order, left to right (by item id); unlisted items go last.
     // Drag icons to rearrange; the order is saved under ~/.local/state/quickshell
-    property var trayHidden: ["blueman"]
+    property var trayHidden: ["blueman", "qBittorrent"]
     property var trayItems: SystemTray.items.values.filter(i => !trayHidden.includes(i.id)).sort((a, b) => {
         const order = trayConfig.order;
         const rank = i => {
