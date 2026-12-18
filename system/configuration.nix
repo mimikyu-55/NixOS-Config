@@ -6,6 +6,7 @@
     ./audio
     ./bluetooth
     ./bootloader
+    ./cooling
     ./desktop
     ./docker
     ./gaming
