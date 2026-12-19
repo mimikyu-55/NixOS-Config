@@ -29,19 +29,8 @@ PanelWindow {
         return Quickshell.iconPath(n.appIcon, true);
     }
 
-    NotificationServer {
-        id: server
-        keepOnReload: false
-        actionsSupported: true
-        bodySupported: true
-        bodyMarkupSupported: true
-        bodyHyperlinksSupported: true
-        imageSupported: true
+    required property NotificationServer server
 
-        onNotification: n => n.tracked = true
-    }
-
-    screen: Quickshell.screens.find(s => s.name === "DP-2") ?? Quickshell.screens[0]
     visible: server.trackedNotifications.values.length > 0
     anchors.top: true
     anchors.right: true
