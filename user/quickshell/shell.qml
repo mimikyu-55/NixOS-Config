@@ -1,5 +1,6 @@
 //@ pragma UseQApplication
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 
 ShellRoot {
@@ -44,4 +45,16 @@ ShellRoot {
     }
 
     Launcher {}
+
+    // Some apps (Apploggd, ProtonVPN) don't re-register when the tray watcher
+    // changes owner (e.g. qs restart), so re-register any existing items on startup
+    Process {
+        running: true
+        command: ["sh", "-c", `
+            busctl --user list --no-legend --acquired \
+            | awk '$1 ~ /^org\\.(kde|freedesktop)\\.StatusNotifierItem-/ {print $1}' \
+            | xargs -r -n1 busctl --user call org.kde.StatusNotifierWatcher \
+                /StatusNotifierWatcher org.kde.StatusNotifierWatcher \
+                RegisterStatusNotifierItem s`]
+    }
 }
