@@ -7,7 +7,7 @@
 
   virtualisation.oci-containers = {
     containers.prowlarr = {
-      image = "lscr.io/linuxserver/prowlarr:3.1.0";
+      image = "lscr.io/linuxserver/prowlarr:3.2.1";
       volumes = [
         "/var/lib/prowlarr-container/config:/config"
       ];
