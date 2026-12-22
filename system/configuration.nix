@@ -16,6 +16,7 @@
     ./jellyfin/sonarr
     ./jellyfin/prowlarr
     ./jellyfin/flaresolverr
+    ./jellyfin/bazarr
     ./library
     ./locale
     ./nix
