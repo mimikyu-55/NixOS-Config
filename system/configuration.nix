@@ -11,15 +11,9 @@
     ./docker
     ./gaming
     ./gluetun
-    ./jellyfin
-    ./jellyfin/seerr
-    ./jellyfin/radarr
-    ./jellyfin/sonarr
-    ./jellyfin/prowlarr
-    ./jellyfin/flaresolverr
-    ./jellyfin/bazarr
     ./library
     ./locale
+    ./media
     ./nix
     ./qbittorrent
     ./rgb
