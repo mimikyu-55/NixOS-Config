@@ -37,6 +37,8 @@ in
     qbittorrent
     tree
     unityhub
+    wineWowPackages.stable
+    winetricks
   ];
 
   # Let Home Manager install and manage itself.
