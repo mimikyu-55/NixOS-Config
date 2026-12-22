@@ -1,7 +1,12 @@
 { pkgs, pkgs-unstable, ... }:
 {
-  programs.steam.enable = true;
-  programs.steam.package = pkgs-unstable.steamWithMillennium;
+  programs.steam = {
+    enable = true;
+    package = pkgs-unstable.steamWithMillennium;
+    protontricks.enable = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
+  };
+
   programs.gamemode.enable = true;
 
   # DualSense controller support
