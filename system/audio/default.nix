@@ -68,6 +68,32 @@
     ];
   };
 
+  # Stereo sink in front of GameDAC Game. Games see a 5.1 sink and put dialogue on
+  # FC, which the DAC drops unless its DTS mode is on, so give them a 2-channel sink
+  # and let PipeWire downmix. Priority above Game's 2000 so it becomes the default.
+  services.pipewire.extraConfig.pipewire."91-gamedac-stereo-sink" = {
+    "context.modules" = [
+      {
+        name = "libpipewire-module-loopback";
+        args = {
+          "node.description" = "GameDAC Game (Stereo)";
+          "capture.props" = {
+            "node.name" = "gamedac_game_stereo";
+            "media.class" = "Audio/Sink";
+            "audio.position" = [ "FL" "FR" ];
+            "priority.session" = 2100;
+          };
+          "playback.props" = {
+            "node.name" = "playback.gamedac_game_stereo";
+            "target.object" = "gamedac_game";
+            "audio.position" = [ "FL" "FR" ];
+            "node.passive" = true;
+          };
+        };
+      }
+    ];
+  };
+
   # Per-app routing: media and voice apps play through GameDAC Chat instead of the default.
   # If the Chat sink is gone, the stream falls back to the default output.
   # WirePlumber 0.5 ignores target.object in stream.rules, so the rules set
