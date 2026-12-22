@@ -4,6 +4,7 @@
     enable = true;
     package = pkgs-unstable.steamWithMillennium;
     protontricks.enable = true;
+    protontricks.package = pkgs-unstable.protontricks;
     extraCompatPackages = [ pkgs.proton-ge-bin ];
   };
 
