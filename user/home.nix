@@ -26,6 +26,7 @@ in
   home.stateVersion = "26.05"; # Don't change
 
   home.packages = with pkgs; [
+    (bottles.override { removeWarningPopup = true; })
     claude-code
     csharp-ls
     dotnet-sdk_10
