@@ -37,7 +37,7 @@ in
     qbittorrent
     tree
     unityhub
-    wineWowPackages.stable
+    wineWow64Packages.stable
     winetricks
   ];
 
