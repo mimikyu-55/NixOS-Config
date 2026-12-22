@@ -35,7 +35,6 @@ in
     playerctl
     prismlauncher
     proton-vpn
-    qbittorrent
     tree
     unityhub
     wineWow64Packages.stable
