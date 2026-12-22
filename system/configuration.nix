@@ -10,6 +10,7 @@
     ./desktop
     ./docker
     ./gaming
+    ./gluetun
     ./jellyfin
     ./jellyfin/seerr
     ./jellyfin/radarr
@@ -20,6 +21,7 @@
     ./library
     ./locale
     ./nix
+    ./qbittorrent
     ./rgb
   ];
 
