@@ -53,7 +53,9 @@
   environment.systemPackages = with pkgs; [
     btop
     fastfetch
+    pavucontrol # volume mixer
     pulseaudio # for pactl
+    qpwgraph # PipeWire patchbay
     unzip
   ];
 
