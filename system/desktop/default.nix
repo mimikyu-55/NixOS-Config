@@ -23,6 +23,8 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.ly.enableGnomeKeyring = true;
 
+  services.gvfs.enable = true; # for luciole fm
+
   # Launched from the Hyprland config (user/hyprland)
   environment.systemPackages = with pkgs; [
     hyprpaper

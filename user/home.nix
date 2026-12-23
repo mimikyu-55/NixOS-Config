@@ -8,6 +8,7 @@
     ./ghostty
     ./git
     ./hyprland
+    ./luciole
     ./mangohud
     ./obs
     ./quickshell
