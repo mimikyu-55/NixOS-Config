@@ -11,9 +11,4 @@
   };
 
   programs.gamemode.enable = true;
-
-  # Stop libinput treating the DualSense touchpad as a mouse (Steam reads it via hidraw)
-  services.udev.extraRules = ''
-    ACTION=="add|change", KERNEL=="event[0-9]*", ATTRS{name}=="*Wireless Controller Touchpad", ENV{LIBINPUT_IGNORE_DEVICE}="1"
-  '';
 }
