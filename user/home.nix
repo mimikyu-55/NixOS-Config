@@ -1,7 +1,4 @@
-{ pkgs, pkgs-unstable, inputs, ... }:
-let
-  mddog = inputs.mddog.packages.${pkgs.stdenv.hostPlatform.system}.default;
-in
+{ pkgs, pkgs-unstable, ... }:
 {
   imports = [
     ./apploggd
@@ -31,7 +28,6 @@ in
     csharp-ls
     dotnet-sdk_10
     heroic
-    mddog
     playerctl
     prismlauncher
     proton-vpn
