@@ -45,16 +45,16 @@
             config.allowUnfree = true;
           };
         };
-        modules = [ ./system/configuration.nix ];
+        modules = [ ./hosts/nyx/configuration.nix ];
       };
 
-      homeConfigurations.ollie = home-manager.lib.homeManagerConfiguration {
+      homeConfigurations."ollie@nyx" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         extraSpecialArgs = {
           inherit inputs;
           pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
         };
-        modules = [ ./user/home.nix ];
+        modules = [ ./hosts/nyx/home.nix ];
       };
 
       formatter.${system} = pkgs.nixfmt-tree;
