@@ -7,6 +7,7 @@
     claude-code
     proton-vpn
     tree
+    (callPackage ../../../pkgs/blip/package.nix { })
   ];
 
   # Keeps these out of the app launcher
