@@ -9,6 +9,25 @@
     tree
   ];
 
+  # Keeps these out of the app launcher
+  xdg.dataFile = builtins.listToAttrs (
+    map
+      (id: {
+        name = "applications/${id}.desktop";
+        value.text = ''
+          [Desktop Entry]
+          Type=Application
+          Name=${id}
+          NoDisplay=true
+        '';
+      })
+      [
+        "blueman-adapters"
+        "btop"
+        "uuctl"
+      ]
+  );
+
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }

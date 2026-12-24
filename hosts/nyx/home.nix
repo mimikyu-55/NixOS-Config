@@ -16,7 +16,6 @@
     ../../modules/home/mangohud
     ../../modules/home/noctalia
     ../../modules/home/obs
-    # ../../modules/home/quickshell
     ../../modules/home/shell
     ../../modules/home/spotify-player
     ../../modules/home/unity
