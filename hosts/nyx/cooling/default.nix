@@ -1,6 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
-  environment.systemPackages = [ pkgs.liquidctl ];
+  # liquid cooling
+  environment.systemPackages = [ pkgs.liquidctl pkgs.lm_sensors ];
   services.udev.packages = [ pkgs.liquidctl ];
 
   systemd.services.liquidctl = {
@@ -16,5 +17,9 @@
       liquidctl --match kraken set pump speed 70
       liquidctl --match kraken set fan speed 30 25 32 35 35 55 38 80 40 100
     '';
-};
+  };
+
+  # air cooling
+  boot.extraModulePackages = [ config.boot.kernelPackages.it87 ];
+  boot.kernelModules = [ "it87" ];
 }
