@@ -81,7 +81,7 @@ in
       # --ws is the local control API soloist-mpris connects to
       ExecStart = toString (
         pkgs.writeShellScript "soloist" ''
-          exec ${pkgs.soloist}/bin/soloist --device-name nixos --api-key "$(cat ${apiKeyFile})" --ws 127.0.0.1:0
+          exec ${pkgs.soloist}/bin/soloist --device-name nyx --api-key "$(cat ${apiKeyFile})" --ws 127.0.0.1:0
         ''
       );
       Restart = "on-failure";
