@@ -6,6 +6,6 @@
 return {
     terminal    = "ghostty",
     fileManager = "luciole",  -- or "ghostty -e yazi"
-    menu        = "qs ipc call launcher toggle",
+    menu        = "noctalia msg panel-toggle launcher",
     screenshot  = "screenshot",
 }
