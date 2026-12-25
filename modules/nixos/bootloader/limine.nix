@@ -6,6 +6,7 @@
     # Signs the limine binary with the sbctl keys
     # in /var/lib/sbctl (enrolled in firmware).
     secureBoot.enable = true;
+    efiInstallAsRemovable = true;
   };
 
   environment.systemPackages = [ pkgs.sbctl ];
