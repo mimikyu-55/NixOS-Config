@@ -31,3 +31,6 @@ bands = 32
 show_when_idle = true
 color_1 = "primary"
 color_2 = "secondary"
+
+[widget.clock]
+format = "%b %d - %R"
