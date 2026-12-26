@@ -4,7 +4,7 @@ position = "top"
 thickness = 30
 start = ["wallpaper", "workspaces"]
 center = ["media", "audio_visualizer"]
-end = [ ]
+end = [ "notifications" ]
 
 [bar.default.monitor.right]
 match = "DP-2"
@@ -12,10 +12,13 @@ position = "top"
 thickness = 30
 start = ["launcher", "workspaces"]
 center = ["clock"]
-end = ["tray", "notifications", "session"]
+end = ["tray", "session"]
 
 
 # widget settings
+
+[bar.default]
+widget_spacing = 8
 
 [widget.media.actions]
 left = '''exec hyprctl eval 'local w = hl.get_windows({ class = "com.mitchellh.ghostty", title = "spotify_player" })[1]; hl.dispatch(w and hl.dsp.focus({ window = w }) or hl.dsp.exec_cmd("ghostty -e spotify_player"))' '''
