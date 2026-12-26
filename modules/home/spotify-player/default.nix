@@ -109,7 +109,9 @@ in
   xdg.desktopEntries.spotify-player = {
     name = "Spotify";
     genericName = "Music Player";
-    exec = "ghostty -e spotify_player";
+    exec = "ghostty --class=local.spotify-player -e spotify_player";
+    # Own window class, so it isn't grouped with Ghostty
+    settings.StartupWMClass = "local.spotify-player";
     icon = "spotify";
     categories = [
       "Audio"
