@@ -1,0 +1,5 @@
+[wallpaper]
+directory = "/home/ollie/.dotfiles/wallpapers"
+
+[wallpaper.default]
+path = "/home/ollie/.dotfiles/wallpapers/forest-moon.png"

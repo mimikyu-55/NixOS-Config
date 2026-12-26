@@ -1,0 +1,9 @@
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 30
+start = ["launcher", "wallpaper", "workspaces", "clock"]
+center = ["media"]
+end = ["tray", "notifications", "session"]
