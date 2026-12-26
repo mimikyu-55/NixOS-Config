@@ -2,7 +2,7 @@
 match = "DP-1"
 position = "top"
 thickness = 30
-start = ["wallpaper", "workspaces"]
+start = ["workspaces"]
 center = ["media", "audio_visualizer"]
 end = [ "notifications" ]
 
