@@ -1,0 +1,10 @@
+[shell.launcher]
+# layout 
+layout = "simple"
+width = 700
+categories = false
+show_app_origin_indicator = true
+
+# behaviour
+track_usage = true
+sort_by_usage = true

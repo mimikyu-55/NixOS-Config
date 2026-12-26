@@ -8,6 +8,7 @@
         ./config/bar.toml
         ./config/dock.toml
         ./config/idle.toml
+        ./config/launcher.toml
         ./config/wallpaper.toml
       ]
     );
