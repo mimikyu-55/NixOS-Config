@@ -1,0 +1,16 @@
+[control_center]
+sidebar = "full"
+width = 750
+hidden_tabs = ["monitor", "calendar", "power"]
+
+# home
+avatar_path = "/home/ollie/Pictures/nyx-pfp.jpg"
+shortcuts = [
+  { type = "nightlight" },
+  { type = "notification" },
+  { type = "dark_mode" },
+  { type = "wallpaper" },
+]
+
+# media
+show_visualizer = true
