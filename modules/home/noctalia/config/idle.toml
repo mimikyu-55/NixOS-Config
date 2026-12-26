@@ -1,0 +1,3 @@
+[idle.behaviour.screen-off]
+timeout = 900
+action = "screen_off"
