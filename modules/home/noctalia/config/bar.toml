@@ -1,11 +1,17 @@
-[bar]
-order = ["default"]
-
-[bar.default]
+[bar.default.monitor.left]
+match = "DP-1"
 position = "top"
 thickness = 30
-start = ["launcher", "wallpaper", "workspaces", "clock"]
+start = ["wallpaper", "workspaces"]
 center = ["media", "audio_visualizer"]
+end = [ ]
+
+[bar.default.monitor.right]
+match = "DP-2"
+position = "top"
+thickness = 30
+start = ["launcher", "workspaces"]
+center = ["clock"]
 end = ["tray", "notifications", "session"]
 
 
