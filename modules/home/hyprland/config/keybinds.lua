@@ -42,5 +42,5 @@ hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(programs.screenshot .. " output")
 
 -- noctalia 
 local ipc = "noctalia msg "
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+hl.bind(mainMod .. " + SHIFT", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher hold"))
