@@ -6,6 +6,7 @@
     settings = lib.foldl lib.recursiveUpdate { } (
       map lib.importTOML [
         ./config/bar.toml
+        ./config/dock.toml
         ./config/idle.toml
         ./config/wallpaper.toml
       ]

@@ -1,0 +1,36 @@
+[dock]
+# behaviour
+enabled = true
+position = "bottom"
+show_running = true
+auto_hide = false
+smart_auto_hide = true
+auto_hide_reveal_delay_ms = 100
+reserve_space = false
+layer = "overlay"
+
+# looks
+icon_size = 42
+main_axis_padding = 8
+cross_axis_padding = 8
+item_spacing = 4
+background_opacity = 0.7
+border = "secondary"
+border_width = 0.5
+shadow = false
+radius = 8
+concave_edge_corners = true
+active_scale = 1.0
+inactive_scale = 1.0
+active_opacity = 1.0
+inactive_opacity = 1.0
+magnification = false
+show_instance_count = false
+show_dots = true
+
+# launcher
+launcher_position = "start"
+launcher_icon = "category-plus"
+
+# pinned apps
+pinned = ["firefox", "discord", "spotify-player", "steam", "codium"]
