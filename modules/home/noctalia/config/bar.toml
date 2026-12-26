@@ -26,6 +26,8 @@ right = "media toggle"
 
 [widget.audio_visualizer]
 type = "audio_visualizer"
+width = 64
+bands = 32
 show_when_idle = true
 color_1 = "primary"
 color_2 = "secondary"
