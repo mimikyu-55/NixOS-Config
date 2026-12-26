@@ -5,5 +5,18 @@ order = ["default"]
 position = "top"
 thickness = 30
 start = ["launcher", "wallpaper", "workspaces", "clock"]
-center = ["media"]
+center = ["media", "audio_visualizer"]
 end = ["tray", "notifications", "session"]
+
+
+# widget settings
+
+[widget.media.actions]
+left = '''exec hyprctl eval 'local w = hl.get_windows({ class = "com.mitchellh.ghostty", title = "spotify_player" })[1]; hl.dispatch(w and hl.dsp.focus({ window = w }) or hl.dsp.exec_cmd("ghostty -e spotify_player"))' '''
+right = "media toggle"
+
+[widget.audio_visualizer]
+type = "audio_visualizer"
+show_when_idle = true
+color_1 = "primary"
+color_2 = "secondary"
