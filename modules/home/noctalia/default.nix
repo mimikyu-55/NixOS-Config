@@ -11,6 +11,7 @@
         ./config/idle.toml
         ./config/launcher.toml
         ./config/location.toml
+        ./config/shell.toml
         ./config/wallpaper.toml
         ./config/weather.toml
       ]

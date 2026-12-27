@@ -1,0 +1,2 @@
+[shell.privacy]
+mic_filter_regex = '^[Ss]team$'
