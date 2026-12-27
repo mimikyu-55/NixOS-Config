@@ -1,2 +1,5 @@
 [shell.privacy]
 mic_filter_regex = '^[Ss]team$'
+
+[ocd.kinds]
+media = false
