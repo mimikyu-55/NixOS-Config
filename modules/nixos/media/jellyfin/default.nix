@@ -1,9 +1,9 @@
 { ... }:
 {
   systemd.tmpfiles.rules = [
-    "d /var/lib/jellyfin-container 0750 ollie users -"
-    "d /var/lib/jellyfin-container/config 0750 ollie users -"
-    "d /var/lib/jellyfin-container/cache 0750 ollie users -"
+    "d /var/lib/jellyfin-container 0750 mimikyu users -"
+    "d /var/lib/jellyfin-container/config 0750 mimikyu users -"
+    "d /var/lib/jellyfin-container/cache 0750 mimikyu users -"
   ];
 
   virtualisation.oci-containers = {

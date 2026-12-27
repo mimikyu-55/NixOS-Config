@@ -1,8 +1,8 @@
 { ... }:
 {
   systemd.tmpfiles.rules = [
-    "d /var/lib/radarr-container 0750 ollie users -"
-    "d /var/lib/radarr-container/config 0750 ollie users -"
+    "d /var/lib/radarr-container 0750 mimikyu users -"
+    "d /var/lib/radarr-container/config 0750 mimikyu users -"
   ];
 
   virtualisation.oci-containers = {

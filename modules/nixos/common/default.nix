@@ -6,7 +6,7 @@
 
   programs.zsh.enable = true;
 
-  users.users.ollie = {
+  users.users.mimikyu = {
     isNormalUser = true;
     extraGroups = [
       "wheel"

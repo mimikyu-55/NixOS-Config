@@ -1,8 +1,8 @@
 { ... }:
 {
   systemd.tmpfiles.rules = [
-    "d /var/lib/seerr-container 0750 ollie users -"
-    "d /var/lib/seerr-container/config 0750 ollie users -"
+    "d /var/lib/seerr-container 0750 mimikyu users -"
+    "d /var/lib/seerr-container/config 0750 mimikyu users -"
   ];
 
   virtualisation.oci-containers = {

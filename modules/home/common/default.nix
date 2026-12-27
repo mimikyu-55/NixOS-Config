@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
-  home.username = "ollie";
-  home.homeDirectory = "/home/ollie";
+  home.username = "mimikyu";
+  home.homeDirectory = "/home/mimikyu";
 
   home.packages = with pkgs; [
     claude-code

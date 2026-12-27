@@ -1,8 +1,8 @@
 { ... }:
 {
   systemd.tmpfiles.rules = [
-    "d /var/lib/sonarr-container 0750 ollie users -"
-    "d /var/lib/sonarr-container/config 0750 ollie users -"
+    "d /var/lib/sonarr-container 0750 mimikyu users -"
+    "d /var/lib/sonarr-container/config 0750 mimikyu users -"
   ];
 
   virtualisation.oci-containers = {

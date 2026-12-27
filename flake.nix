@@ -52,7 +52,7 @@
         modules = [ ./hosts/nyx/configuration.nix ];
       };
 
-      homeConfigurations."ollie@nyx" = home-manager.lib.homeManagerConfiguration {
+      homeConfigurations."mimikyu@nyx" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         extraSpecialArgs = {
           inherit inputs;

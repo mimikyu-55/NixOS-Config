@@ -1,8 +1,8 @@
 { ... }:
 {
   systemd.tmpfiles.rules = [
-    "d /var/lib/prowlarr-container 0750 ollie users -"
-    "d /var/lib/prowlarr-container/config 0750 ollie users -"
+    "d /var/lib/prowlarr-container 0750 mimikyu users -"
+    "d /var/lib/prowlarr-container/config 0750 mimikyu users -"
   ];
 
   virtualisation.oci-containers = {
