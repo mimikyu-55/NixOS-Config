@@ -33,4 +33,4 @@ launcher_position = "start"
 launcher_icon = "category-plus"
 
 # pinned apps
-pinned = ["firefox", "discord", "spotify-player", "steam", "codium"]
+pinned = ["firefox", "discord", "steam", "codium"]
