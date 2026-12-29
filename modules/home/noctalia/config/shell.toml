@@ -1,5 +1,5 @@
 [shell.privacy]
-mic_filter_regex = '^[Ss]team$'
+mic_filter_regex = '^[Ss]team$|^winepulse|\.exe$'
 
-[ocd.kinds]
+[osd.kinds]
 media = false
