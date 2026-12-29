@@ -14,7 +14,7 @@
     ../../modules/home/noctalia
     ../../modules/home/obs
     ../../modules/home/shell
-    ../../modules/home/spotify-player
+#     ../../modules/home/spotify-player
     ../../modules/home/unity
     ../../modules/home/vscodium
     ../../modules/home/yazi
