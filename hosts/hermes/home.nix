@@ -12,6 +12,7 @@
     ../../modules/home/ghostty
     ../../modules/home/git
     ../../modules/home/hyprland
+    ../../modules/home/krita
     ../../modules/home/luciole
     ../../modules/home/noctalia
     ../../modules/home/obs
