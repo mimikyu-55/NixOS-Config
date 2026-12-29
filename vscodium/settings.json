@@ -1,0 +1,14 @@
+{
+    "workbench.iconTheme": "vscode-icons",
+    "git.confirmSync": false,
+    "git.autofetch": true,
+    "claudeCode.preferredLocation": "panel",
+    "workbench.editorAssociations": {
+        "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+        "*.qrc": "qt-core.qrcEditor"
+    },
+    "qt-core.showWelcomePageOnActivation": false,
+    "qt-qml.doNotAskForQmllsDownload": true,
+    "csharp-ls.csharp-ls-executable": "csharp-ls",
+    "git.enableSmartCommit": true
+}
