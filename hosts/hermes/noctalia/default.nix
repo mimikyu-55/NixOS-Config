@@ -1,7 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
-  programs.noctalia.settings.idle.behavior.lock = {
-    timeout = 300;
-    action = "lock";
-  };
+  programs.noctalia.settings = lib.importTOML ./noctalia.toml;
 }

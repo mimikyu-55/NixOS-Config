@@ -1,0 +1,11 @@
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+
+[bar.default]
+position = "top"
+thickness = 30
+margin_ends = 0
+start = ["launcher", "workspaces", "media", "audio_visualizer"]
+center = ["clock"]
+end = ["tray", "network", "bluetooth", "battery", "notifications", "session"]

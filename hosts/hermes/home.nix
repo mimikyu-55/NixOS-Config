@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./hyprland/home.nix
     ./monitors/home.nix
     ./noctalia
 

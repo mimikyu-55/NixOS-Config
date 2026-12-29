@@ -19,3 +19,8 @@ require("config.input")
 require("config.keybinds")
 require("config.media_keys")
 require("config.window_rules")
+
+-- Optional per-host overrides
+if package.searchpath("config.host", package.path) then
+    require("config.host")
+end
