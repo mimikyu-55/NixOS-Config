@@ -8,6 +8,7 @@
     ./cooling
     ./monitors/nixos.nix
     ./rgb
+    ./ssh
 
     ../../modules/nixos/common
     ../../modules/nixos/audio
