@@ -2,6 +2,7 @@
 {
   imports = [
     ./monitors/home.nix
+    ./noctalia
 
     ../../modules/home/common
     ../../modules/home/bluetooth
