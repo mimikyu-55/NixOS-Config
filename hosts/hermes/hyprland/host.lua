@@ -8,7 +8,7 @@ hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
         column_width = 0.8,
-        focus_fit_method = 1
+        focus_fit_method = 1 -- change to 2 when hyprland updates
     }
 })
 
