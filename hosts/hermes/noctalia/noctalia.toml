@@ -15,7 +15,8 @@ show_label = false
 vpn_status = "hidden"
 
 [widget.battery]
-display_mode = "graphic"
+display_mode = "glyph"
+show_label = false
 
 [dock]
 # pinned apps
