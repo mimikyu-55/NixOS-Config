@@ -1,9 +1,14 @@
 hl.config({
+    input = {
+        touchpad = {
+            scroll_factor = 0.5,
+        },
+    },
     general = { layout = "scrolling" },
     scrolling = {
         fullscreen_on_one_column = true,
-        column_width = 0.75,
-        focus_fit_method = 0
+        column_width = 0.8,
+        focus_fit_method = 1
     }
 })
 
