@@ -52,6 +52,18 @@
         modules = [ ./hosts/nyx/configuration.nix ];
       };
 
+      nixosConfigurations.hermes = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { 
+          inherit inputs;
+          pkgs-unstable = import inputs.nixpkgs-unstable {
+            inherit system;
+            config.allowUnfree = true;
+          };
+        };
+        modules = [ ./hosts/hermes/configuration.nix ];
+      };
+
       homeConfigurations."mimikyu@nyx" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         extraSpecialArgs = {
@@ -59,6 +71,15 @@
           pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
         };
         modules = [ ./hosts/nyx/home.nix ];
+      };
+
+      homeConfigurations."mimikyu@hermes" = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {
+          inherit inputs;
+          pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
+        };
+        modules = [ ./hosts/hermes/home.nix ];
       };
 
       formatter.${system} = pkgs.nixfmt-tree;
