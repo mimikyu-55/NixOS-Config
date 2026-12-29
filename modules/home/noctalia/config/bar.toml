@@ -19,6 +19,7 @@ end = ["tray", "session"]
 
 [bar.default]
 widget_spacing = 8
+margin_ends = 400
 
 [widget.media.actions]
 left = '''exec hyprctl eval 'local w = hl.get_windows({ class = "local.spotify-player" })[1]; hl.dispatch(w and hl.dsp.focus({ window = w }) or hl.dsp.exec_cmd("ghostty --class=local.spotify-player -e spotify_player"))' '''
