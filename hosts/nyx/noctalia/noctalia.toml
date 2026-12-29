@@ -19,3 +19,7 @@ thickness = 30
 start = ["launcher", "workspaces"]
 center = ["clock"]
 end = ["tray", "session"]
+
+[dock]
+# pinned apps
+pinned = ["firefox", "discord", "steam", "codium"]

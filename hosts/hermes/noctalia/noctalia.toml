@@ -13,3 +13,10 @@ end = ["tray", "network", "bluetooth", "battery", "notifications", "session"]
 [widget.network]
 show_label = false
 vpn_status = "hidden"
+
+[widget.battery]
+display_mode = "graphic"
+
+[dock]
+# pinned apps
+pinned = ["firefox", "discord", "spotify-player", "codium"]
