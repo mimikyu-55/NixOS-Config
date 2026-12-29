@@ -3,8 +3,8 @@
 enabled = true
 position = "bottom"
 show_running = true
-auto_hide = false
-smart_auto_hide = true
+auto_hide = true
+#smart_auto_hide = true
 auto_hide_reveal_delay_ms = 100
 reserve_space = false
 layer = "overlay"
