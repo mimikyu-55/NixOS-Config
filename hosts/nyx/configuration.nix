@@ -6,7 +6,6 @@
     ./audio
     ./bootloader
     ./cooling
-    ./library
     ./monitors/nixos.nix
     ./rgb
 
