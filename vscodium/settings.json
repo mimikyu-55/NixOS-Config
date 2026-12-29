@@ -10,5 +10,6 @@
     "qt-core.showWelcomePageOnActivation": false,
     "qt-qml.doNotAskForQmllsDownload": true,
     "csharp-ls.csharp-ls-executable": "csharp-ls",
-    "git.enableSmartCommit": true
+    "git.enableSmartCommit": true,
+    "vsicons.dontShowNewVersionMessage": true
 }
