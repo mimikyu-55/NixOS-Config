@@ -7,7 +7,7 @@ hl.config({
     }
 })
 
-hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move" })
+hl.gesture({ fingers = 3, direction = "horizontal", action = "scroll_move", scale = -1 })
 hl.gesture({ fingers = 3, direction = "vertical", action = "workspace" })
 
 hl.bind("SUPER + left",          hl.dsp.layout("focus l"))
