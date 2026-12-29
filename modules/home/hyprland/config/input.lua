@@ -16,4 +16,9 @@ hl.config({
     },
 })
 
+hl.device({
+    name = "microsoft-surface-045e:09af-touchpad",
+    sensitivity = 0,
+})
+
 
