@@ -1,0 +1,21 @@
+[control_center]
+avatar_path = "/home/mimikyu/Pictures/nyx-pfp.jpg"
+
+[bar.default]
+margin_ends = 400
+
+[bar.default.monitor.left]
+match = "DP-1"
+position = "top"
+thickness = 30
+start = ["workspaces"]
+center = ["media", "audio_visualizer"]
+end = [ "notifications" ]
+
+[bar.default.monitor.right]
+match = "DP-2"
+position = "top"
+thickness = 30
+start = ["launcher", "workspaces"]
+center = ["clock"]
+end = ["tray", "session"]

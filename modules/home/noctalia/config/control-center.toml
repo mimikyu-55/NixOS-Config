@@ -4,7 +4,6 @@ width = 750
 hidden_tabs = ["monitor", "calendar", "power"]
 
 # home
-avatar_path = "/home/mimikyu/Pictures/nyx-pfp.jpg"
 shortcuts = [
   { type = "nightlight" },
   { type = "notification" },
