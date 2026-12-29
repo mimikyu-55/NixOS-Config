@@ -7,7 +7,7 @@
 
   virtualisation.oci-containers = {
     containers.radarr = {
-      image = "lscr.io/linuxserver/radarr:7.0.3";
+      image = "lscr.io/linuxserver/radarr:7.1.2";
       volumes = [
         "/var/lib/radarr-container/config:/config"
         "/mnt/media:/media"
