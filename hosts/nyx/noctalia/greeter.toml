@@ -1,0 +1,5 @@
+[output]
+name = "DP-2"
+layout = "DP-1:0,0; DP-2:1920,0"
+scales = "DP-1:1; DP-2:1"
+refresh_rate = 180

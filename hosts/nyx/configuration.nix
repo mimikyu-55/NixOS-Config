@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -24,6 +24,9 @@
   ];
 
   networking.hostName = "nyx";
+
+  # noctalia greeter config
+  services.displayManager.noctalia-greeter.settings = lib.importTOML ./noctalia/greeter.toml;
 
   # Pinned rather than _latest so kernel bumps are deliberate. LTS (linuxPackages)
   # froze on reboot in Oct 2026, though that may have been the NVMe APST issue below.

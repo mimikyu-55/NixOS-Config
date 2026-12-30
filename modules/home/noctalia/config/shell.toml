@@ -3,3 +3,6 @@ mic_filter_regex = '^[Ss]team$|^winepulse|\.exe$'
 
 [osd.kinds]
 media = false
+
+[shell.greeter_sync]
+auto_sync = true
