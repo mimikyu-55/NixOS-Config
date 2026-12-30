@@ -1,9 +1,8 @@
 { ... }:
 {
-  services.displayManager.ly = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
-    x11Support = false;
-    settings.clock = "%a %d %b  %H:%M";
+    passwordlessSyncUsers = [ "mimikyu" ];
   };
 
   programs.hyprland = {
@@ -15,7 +14,6 @@
   security.polkit.enable = true;
 
   services.gnome.gnome-keyring.enable = true;
-  security.pam.services.ly.enableGnomeKeyring = true;
 
   services.gvfs.enable = true; # for luciole fm
 }
