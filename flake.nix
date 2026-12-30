@@ -92,8 +92,8 @@
           inherit inputs;
           pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
         };
-        modules = [./hosts/hermes/max.nix]
-      }
+        modules = [./hosts/hermes/max.nix];
+      };
 
       formatter.${system} = pkgs.nixfmt-tree;
     };
