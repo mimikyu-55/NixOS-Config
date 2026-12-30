@@ -86,6 +86,15 @@
         modules = [ ./hosts/hermes/home.nix ];
       };
 
+      homeConfigurations."max@hermes" = home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
+        extraSpecialArgs = {
+          inherit inputs;
+          pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
+        };
+        modules = [./hosts/hermes/max.nix]
+      }
+
       formatter.${system} = pkgs.nixfmt-tree;
     };
 }
