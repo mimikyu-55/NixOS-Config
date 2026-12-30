@@ -6,15 +6,6 @@
 
   programs.zsh.enable = true;
 
-  users.users.mimikyu = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-    ];
-    shell = pkgs.zsh;
-  };
-
   documentation.nixos.enable = false;
 
   environment.systemPackages = with pkgs; [

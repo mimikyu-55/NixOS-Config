@@ -2,7 +2,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./users
     ./bootloader
     ./power
     ./ssh
@@ -15,6 +14,7 @@
     ../../modules/nixos/desktop
     ../../modules/nixos/locale
     ../../modules/nixos/nix
+    ../../modules/nixos/users
   ];
 
   networking.hostName = "hermes";

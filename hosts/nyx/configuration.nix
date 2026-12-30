@@ -19,6 +19,7 @@
     ../../modules/nixos/locale
     ../../modules/nixos/media
     ../../modules/nixos/nix
+    ../../modules/nixos/users
   ];
 
   networking.hostName = "nyx";
