@@ -2,6 +2,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./users
     ./bootloader
     ./power
     ./ssh
