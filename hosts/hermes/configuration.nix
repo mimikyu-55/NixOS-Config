@@ -14,6 +14,7 @@
     ../../modules/nixos/desktop
     ../../modules/nixos/locale
     ../../modules/nixos/nix
+    ../../modules/nixos/plasma
     ../../modules/nixos/users
   ];
 
