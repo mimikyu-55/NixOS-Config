@@ -6,7 +6,9 @@
   home.packages = with pkgs; [
     claude-code
     proton-vpn
+    python3
     tree
+    uv
     (callPackage ../../../pkgs/blip/package.nix { })
   ];
 
